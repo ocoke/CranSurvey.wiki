@@ -1,0 +1,3 @@
+**Welcome to the CranSurvey wiki!**
+
+CranSurvey is a tool for the website manager to add a quick survey-collecting prompt to their website in a few seconds. It's based on [Nitro](https://github.com/unjs/nitro), which means you can [deploy CranSurvey on a serverless platform](https://nitro.unjs.io/deploy). CranSurvey support  lots of database service provider, [check it here](https://unstorage.unjs.io/usage).
