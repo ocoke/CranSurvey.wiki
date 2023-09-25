@@ -4,7 +4,7 @@
 
 ### Sign Up
 
-> Before you create a new survey, you should sign up an account for CranSurvey. By the way, the username and password are stored in your database. So the account can't login with other CranSurvey site in different database.
+> Before you create a new survey, you should sign up for an account for CranSurvey. By the way, the username and password are stored in your database. So the account can't login with other CranSurvey sites in different databases.
 
 - **Route: `/api/usr/reg`**
 
@@ -37,7 +37,7 @@
 
 ### Sign In
 
-> Get token by providing username and password.
+> Get a token by providing username and password.
 
 - **Route: `/api/usr/login`**
 
@@ -93,7 +93,7 @@
 
 ## Surveys
 
-### Creating new survey
+### Creating a new survey
 
 > Create a new survey.
 
@@ -105,25 +105,38 @@
 
 ```jsonc
 {
-    // token in JWT format.
+    // token in JWT format. (required)
     "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6ImNreV90ZXN0IiwicHdkIjoidGVzdF9vbmx5In0.zdKK04qbK01SyslHXynVMqdez-fUufMHDbkr8u-7q5o",
-    // title of the survey.
+    // title of the survey. (required)
     "title": "Test Survey",
-    // description of the survey.
+    // description of the survey. (required)
     "description": "This is a test survey.",
     // questions of the survey.
     "questions": [
         {
-            // question id, should be unique and integer.
+            // question id, should be unique and integer. (required)
             "id": 0,
-            // question type
-            "type": "string:text",
-            // question title.
+            // question type. (required)
+            "type": "string_plain",
+            // question title. (required)
             "title": "Test Question",
-            // question description.
-            "description": "This is a test question."
+            // question prompt.
+            "prompt": "This is a test question.",
+            // required / optional
+            "optional": false
         }
-    ]
+    ],
+    // type of survey, simple / advanced / prompt (required)
+    "type": "simple",
+    // site configs
+    "site": {
+        // leave blank for global enabled
+        "domain": ["example.com", "example.org"],
+        // the priority for the prompt window
+        "priority": 1,
+        // the position of the prompt window, bottom_right / bottom_left / bottom_banner
+        "promptWindowPosition": "bottom_right"
+    }
 }
 ```
 
@@ -180,7 +193,7 @@
 
 ### Getting survey result
 
-> Get the result of the survey.
+> Get the results of the survey.
 
 - **Route: `/api/survey/result`**
 
