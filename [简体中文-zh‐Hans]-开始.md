@@ -37,7 +37,7 @@ db_config={"base":"./.tmp"}
 
 尽管一些数据库不需要 `db_config` 进行设置，也请将其设置为 JSON 格式。
 
-```
+```env
 # 仅在开发下使用内存存储！
 db_name=memory
 db_config={}
