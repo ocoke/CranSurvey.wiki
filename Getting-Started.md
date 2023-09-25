@@ -2,9 +2,9 @@
 
 ## Deployment
 
-> 📝 CranSurvey based on Nitro, supports Serverless deployment, and is compatible with multiple types of database.
+> 📝 CranSurvey based on Nitro, supports Serverless deployment and is compatible with multiple types of databases.
 
-> During the Alpha testing, we recommend that you deploy CranSurvey on server from source to make sure you're up to date.
+> During the Alpha testing, we recommend that you deploy CranSurvey on the server from the source to make sure you're up to date.
 
 ### Running on server
 
@@ -27,12 +27,20 @@ yarn install
 touch .env
 ```
 
-> For example, by using the [`Node.js Filesystem`](https://unstorage.unjs.io/drivers/fs#nodejs-filesystem) as database, your `.env` file will be:
+> For example, by using the [`Node.js Filesystem`](https://unstorage.unjs.io/drivers/fs#nodejs-filesystem) as your database, your `.env` file will be:
 
 ```env
 db_name=fs
 # the directory to store your data.
 db_config={"base":"./.tmp"}
+```
+
+Although some databases may not need `db_config` to setup, please leave it in JSON format.
+
+```env
+# Only use memory storage under development!
+db_name=memory
+db_config={}
 ```
 
 - Build CranSurvey
