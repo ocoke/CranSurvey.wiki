@@ -28,5 +28,22 @@ Options:
 
 ```env
 db_name=fs
-db_config={"base":"./.tmp"}
+db_config={"base": "./.tmp"}
 ```
+
+## Redis
+
+> [Redis](https://unstorage.unjs.io/drivers/redis).
+>
+> Store data in a [Redis](https://redis.com/) storage using [ioredis](https://github.com/luin/ioredis).
+
+Options:
+- `base`: Optional prefix to use for all keys. Can be used for namespacing. Has to be used as hastag prefix for redis cluster mode.
+- `url`: Url to use for connecting to redis. Takes precedence over host option. Has the format `redis://<REDIS_USER>:<REDIS_PASSWORD>@<REDIS_HOST>:<REDIS_PORT>`.
+- `cluster`: List of redis nodes to use for cluster mode. Takes precedence over url and host options.
+- `clusterOptions`: Options to use for cluster mode.
+- `ttl`: Default TTL for all items in seconds.
+
+```env
+db_name=redis
+db_config={ "base": "csur", "url": "redis://<REDIS_USER>:<REDIS_PASSWORD>@<REDIS_HOST>:<REDIS_PORT>" }
