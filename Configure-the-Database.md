@@ -2,6 +2,8 @@ There are two environment variables that matter to database configuration, which
 
 The `db_name` means the name of the type of the database, the `db_config` means the configuration of it.
 
+CranSurvey uses `unstorage` to connect to your database, almost every database configuration option can be used.
+
 ## Memory
 
 > [Memory Driver](https://unstorage.unjs.io/drivers/memory) is the default database and it doesn't need any configuration.
